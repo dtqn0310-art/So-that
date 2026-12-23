@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ thật">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Sổ thật - Cai cờ bạc mạng</title>
+<meta name="theme-color" content="#0f3b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--felt:#0f3b2d;--felt2:#184d3c;--felt3:#21604b;--deep:#0a2b21;--chalk:#f6f3e8;--dust:#c8d8cf;--line:rgba(246,243,232,.26);--red:#ffa094;--gold:#f2c14e;--green:#6fdc9a;--blue:#7cc8ff;--ink:#1b1606}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--felt)}
+body{margin:0;color:var(--chalk);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 70% at 50% 0%,#1a5442 0%,var(--felt) 60%) fixed;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3,.chalk{font-family:"Patrick Hand","Be Vietnam Pro",cursive;font-weight:400;line-height:1.1;margin:0 0 .35em;letter-spacing:.01em}
+h1{font-size:clamp(38px,11vw,52px)}h2{font-size:32px}h3{font-size:25px}
+p{margin:.3em 0 .8em}
+a{color:var(--chalk)}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px;overflow-x:clip}
+header{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--felt) 92%,transparent);backdrop-filter:blur(6px)}
+header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.brand{font-family:"Patrick Hand",cursive;font-size:28px;margin-right:auto;line-height:1}
+.brand b{color:var(--gold);font-weight:400}
+.pill{background:var(--gold);border:0;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
+.icb{border:2px solid var(--line);background:transparent;border-radius:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;color:var(--chalk)}
+.card{background:var(--felt2);border:2px dashed var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card.solid{border-style:solid}
+.big{font-family:"Patrick Hand",cursive;font-size:clamp(44px,13vw,64px);line-height:1}
+.mid{font-family:"Patrick Hand",cursive;font-size:34px;line-height:1}
+.neg{color:var(--red)}.mute{color:var(--dust);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button{font:600 16px "Be Vietnam Pro",sans-serif;min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid var(--chalk);background:transparent;color:var(--chalk);cursor:pointer}
+button.pri{background:var(--chalk);color:var(--felt)}
+button.hot{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.link{border-color:var(--blue)!important;color:var(--blue)!important;background:rgba(124,200,255,.12)!important}
+.pos{color:var(--green)}
+button.wide{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--felt3);font-weight:600}
+.chip.on{border-color:var(--chalk);background:var(--chalk);color:var(--felt)}
+input,select,textarea{font:16px "Be Vietnam Pro",sans-serif;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--chalk)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+.bar{height:14px;border-radius:7px;background:var(--deep);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar.r i{background:var(--red)}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;padding-bottom:2px;max-width:100%;min-width:0}.seg>button{flex:0 0 auto;white-space:nowrap}
+.seg button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 10px;color:var(--dust)}
+.seg button.on{color:var(--chalk);border-bottom-color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:9;border-top:2px dashed var(--line)}
+nav a{flex:1;max-width:128px;text-align:center;padding:9px 2px 11px;color:var(--dust);text-decoration:none;font-size:13px;font-weight:600}
+nav a svg{display:block;margin:0 auto 2px;width:26px;height:26px}
+nav a.on{color:var(--chalk)}nav a.on svg{color:var(--gold)}
+.list>div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}.list>div>b{white-space:nowrap;flex-shrink:0}.list>div>span{min-width:0}
+.list>div:last-child{border:0}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:2px dashed var(--line);background:var(--felt2);margin:8px 0;padding:12px;border-radius:16px}
+.ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--felt3);display:grid;place-items:center}
+.ic svg{width:34px;height:34px}
+.edge{margin-left:auto;font-family:"Patrick Hand",cursive;font-size:20px;color:var(--red);white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(5,22,16,.7);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--felt);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));border-top:2px dashed var(--line)}
+.x{float:right;border:0;font-size:28px;padding:2px 10px}
+.lead{font-size:18px}
+ul,ol{padding-left:20px;margin:.3em 0}li{margin:.3em 0}
+.sim{width:100%;height:160px;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:8px 4px;border-bottom:1px dashed var(--line);text-align:right}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tally{width:100%;height:auto;display:block;margin:6px 0}
+.q{background:var(--felt2);border-radius:16px;padding:14px;margin:10px 0}
+.timer{font-family:"Patrick Hand",cursive;font-size:72px;text-align:center;line-height:1}
+.breath{width:110px;height:110px;border-radius:50%;margin:14px auto;border:4px dashed var(--chalk);animation:br 10s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.breath{animation:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom));background:var(--chalk);color:var(--felt);padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw;font-weight:600}
+.steps{display:grid;gap:6px}.steps>div{display:flex;gap:8px;align-items:center}
+.steps i{display:block;height:20px;background:var(--red);border-radius:4px}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:0 -4px}.car>div{flex:0 0 86%;scroll-snap-align:center;margin:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--dust)}
+.legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid currentColor;vertical-align:middle;margin-right:6px}
+.legend .a::before{border-color:var(--red)}.legend .b::before{border-top:2px dashed var(--chalk)}.legend .c::before{border-color:rgba(244,241,230,.45);border-top-width:1px}
+.msg{padding:10px 14px;border-radius:16px;margin:8px 0;max-width:88%;white-space:pre-wrap}
+.msg.me{background:var(--chalk);color:var(--felt);margin-left:auto;border-bottom-right-radius:4px}
+.msg.ai{background:var(--felt2);border:2px dashed var(--line);border-bottom-left-radius:4px}
+.dl{display:flex;gap:4px}.dl i{width:22px;height:10px;border-radius:3px;background:var(--deep)}.dl i.on{background:var(--red)}
+.hb{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:8px;align-items:center;margin:5px 0;font-size:14px}.hb i{display:block;height:16px;border-radius:4px;background:var(--chalk)}.hb i.r{background:var(--red)}
+.badge{display:inline-block;font-size:12px;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.tipn{font-family:"Patrick Hand",cursive;font-size:22px;color:var(--red)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+header{padding-top:env(safe-area-inset-top)}.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}html{-webkit-text-size-adjust:100%}</style>
+</head>
+<body>
+<header><div class="in"><div class="brand">Sổ <b>thật</b></div><button class="pill" id="urgeBtn" hidden>Đang thèm</button><button class="icb" id="gear" hidden aria-label="Cài đặt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></header>
+<main class="wrap" id="app"><p>Đang tải…</p></main>
+<nav id="nav" hidden>
+<a href="#cai" data-t="cai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5v14M9 5v14M13 5v14M17 5v14M3 17L19 7"/></svg><span data-l="nav1">Ngày cai</span></a>
+<a href="#so" data-t="so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span data-l="nav2">Sổ cược</span></a>
+<a href="#su-that" data-t="su-that"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="17" cy="17" r="1" fill="currentColor"/></svg><span data-l="nav3">Sự thật</span></a>
+<a href="#thu" data-t="thu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-9"/></svg><span data-l="nav4">Thử</span></a>
+<a href="#hoi" data-t="hoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-l="nav5">Hỏi</span></a>
+</nav>
+<div id="layer"></div>
+<script src="data.js"></script>
+<script src="deep.js"></script>
+<script src="stats.js"></script>
+<script src="config.js"></script>
+<script src="web.js"></script>
+<script src="cloud.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
